@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Global Tech Layoffs Weekly Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Global tech layoffs · weekly trend</p>
+        <h1>Layoffs by week, from 2020 onward</h1>
+        <p class="lede">A simple dashboard that aggregates company layoff events into week-by-week totals globally, with year views for 2020 and later.</p>
+      </div>
+      <div class="source-card">
+        <span>Data source</span>
+        <strong>Layoffs.fyi community dataset</strong>
+        <a href="https://github.com/AlexTheAnalyst/MySQL-YouTube-Series/blob/main/layoffs.csv" target="_blank" rel="noreferrer">View CSV</a>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Dashboard filters">
+      <label>
+        View
+        <select id="yearSelect" aria-label="Select year or all years"></select>
+      </label>
+      <label>
+        Chart mode
+        <select id="modeSelect" aria-label="Select weekly or cumulative view">
+          <option value="weekly">Weekly layoffs</option>
+          <option value="cumulative">Cumulative layoffs</option>
+        </select>
+      </label>
+      <button id="refreshButton" type="button">Refresh data</button>
+    </section>
+
+    <section class="stats" aria-label="Summary statistics">
+      <article><span>Total layoffs</span><strong id="totalLayoffs">—</strong></article>
+      <article><span>Layoff events</span><strong id="eventCount">—</strong></article>
+      <article><span>Peak week</span><strong id="peakWeek">—</strong></article>
+      <article><span>Date range</span><strong id="dateRange">—</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2 id="chartTitle">Weekly layoffs</h2>
+          <p id="chartSubtitle">Loading data…</p>
+        </div>
+        <p class="note">Hover or focus bars for weekly totals.</p>
+      </div>
+      <div class="chart-wrap">
+        <svg id="chart" role="img" aria-labelledby="chartTitle chartSubtitle"></svg>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <h2>Weekly totals</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Week starting</th><th>Layoffs</th><th>Events</th></tr></thead>
+          <tbody id="weeklyRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
